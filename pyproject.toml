@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vlm-adversarial"
+version = "0.1.0"
+description = "Adversarial attacks on, and input-purification defenses for, Qwen vision-language models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pillow",
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+qwen = ["transformers>=4.57", "accelerate"]
+defenses = ["adversarial-robustness-toolbox>=1.17", "scipy"]
+metrics = ["scikit-image"]
+all = ["vlm-adversarial[qwen,defenses,metrics]"]
+dev = ["vlm-adversarial[all]", "pytest", "ipykernel", "nbformat"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vlm_adversarial"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
