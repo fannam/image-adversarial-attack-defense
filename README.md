@@ -55,6 +55,12 @@ print(compare_images(layout.to_image(x.pixel_values, x.grid_thw), adv_img))
 For a web service, `vlm_adversarial.defenses.b64` exposes the same defenses
 with base64 input/output and input validation.
 
+## Test images
+
+`images/` ships two synthetic documents (`ocr.png`, `ocr2.png`, regenerate with
+`python scripts/make_sample_images.py`) and one public-domain sample invoice; see
+`images/SOURCES.md`.
+
 ## Layout
 
 | Module | Contents |
